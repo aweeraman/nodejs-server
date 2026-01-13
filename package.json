@@ -18,7 +18,7 @@
   },
   "homepage": "https://github.com/mihirukongahage/personal-notes-manager#readme",
   "dependencies": {
-    "aws-sdk": "^2.1116.0",
+    "aws-sdk": "^2.1693.0",
     "body-parser": "^1.20.3",
     "cors": "^2.8.5",
     "dotenv": "^10.0.0",
