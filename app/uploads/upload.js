@@ -1,15 +1,18 @@
 const router = require("express").Router();
-const AWS = require("aws-sdk");
+const { S3Client } = require("@aws-sdk/client-s3");
+const { Upload } = require("@aws-sdk/lib-storage");
 const fs = require("fs");
 require("dotenv").config();
 const multer = require("multer");
 
 const upload = multer({ dest: "images/" });
 
-const s3 = new AWS.S3({
+const s3Client = new S3Client({
   region: process.env.AWS_REGION,
-  accessKeyId: process.env.AWS_ACCESS_KEY,
-  secretAccessKey: process.env.AWS_SECRET_KEY,
+  credentials: {
+    accessKeyId: process.env.AWS_ACCESS_KEY,
+    secretAccessKey: process.env.AWS_SECRET_KEY,
+  },
 });
 
 /**
@@ -36,7 +39,12 @@ async function uploadtos3(file) {
       Body: fs.createReadStream(file.path),
     };
 
-    return s3.upload(uploadParams).promise();
+    const parallelUpload = new Upload({
+      client: s3Client,
+      params: uploadParams,
+    });
+
+    return parallelUpload.done();
   } catch (err) {
     throw new Error(`S3 upload error: ${err.message}`);
   }
